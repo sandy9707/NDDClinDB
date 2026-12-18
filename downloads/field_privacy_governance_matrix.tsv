@@ -1,0 +1,11 @@
+table	field	internal_master	public_downloads_projection	rule
+studies_unified.tsv	independent_cohort_cluster_id	Canonical cluster ID across 935 studies	Retained for Open GEO/PRIDE/AE metadata; masked to STUDY_LEVEL_INDEX_ONLY for controlled/CAPTCHA/NIAGADS; Emory case token generalized	License & governance boundary
+studies_unified.tsv	license_tier	Source-granular license classification	Preserved verbatim per source	Per-source attribution compliance
+donors_unified.tsv	age	Parsed public GEO/AE/PRIDE age	HIPAA Safe-Harbor coarsening: numeric age >=90 or >89 coarsened to '90+'	Age >=90 Safe-Harbor top-coding
+donors_unified.tsv	public_donor_token	Public repository donor/subject token	Sanitized for public cohorts; brain-bank case tokens generalized; masked if restricted license	License & cross-table joinability
+donors_unified.tsv	donor_linking_feasibility_category	3-tier donor resolution taxonomy	Exposed cleanly without re-identification tokens	Transparent provenance feasibility
+biospecimens_unified.tsv	donor_uid & biospecimen_uid	Within-study public biospecimen rows (zero controlled DAC rows)	Sanitized identically with donors_unified + PMI/braak free-text redacted	Cross-table joinability alignment
+assay_records_unified.tsv.gz	age & sample/donor IDs	Parsed public age & accession	Numeric age >=90 coarsened to '90+'; brain-bank case tokens and PMI/braak strings sanitized	Age >=90 Safe-Harbor & token sanitization
+overlap_edges_unified.tsv	evidence_basis & donor_or_cohort_token	Full covariate tuple audit	Demographic, PMI & raw case tokens stripped; Tier-2 lineage generalized to study-pair class labels	Zero cross-table demographic quasi-identifier linkage
+modeling_blocking_manifest.tsv	recommended_group_id	Study cluster & derived NDD_BLOCK_GRP_* connected-component IDs (5701 rows)	Public accession pairs + opaque NDD_BLOCK_GRP_* hashes; restricted studies masked; case tokens scrubbed	Public modeling safety without raw donor exposure
+grade_a1_clinical_usability_matrix.tsv	analytical_constraints	Fulltext clinical usability & QA notes (19 A1 studies)	Case accession strings scrubbed to Emory AD-ALS Case for public FAIR download	Public-safe clinical readiness projection

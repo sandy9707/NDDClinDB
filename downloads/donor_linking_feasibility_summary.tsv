@@ -1,0 +1,6 @@
+taxonomy_level	category	n_units	pct_within_universe
+WithinStudy_Eligible_Donor_Rows	verified_explicit_or_multiassay_linked	6161	14.27
+WithinStudy_Eligible_Donor_Rows	locally_resolvable_after_harmonization	8177	18.94
+WithinStudy_Eligible_Donor_Rows	intrinsically_unresolvable_per_assay_proxy	28846	66.8
+NonEnumerated_Studies	study_level_only_non_enumerated_open	92	9.84
+NonEnumerated_Studies	controlled_access_or_captcha_unassessable	274	29.3

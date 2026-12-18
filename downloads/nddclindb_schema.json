@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NDDClinDB Unified FAIR Relational Resource Schema",
+  "version": "2.0.0",
+  "description": "Schema covering core relational tables (studies, donors, biospecimens, assay records), donor provenance edges, modeling blocking manifest, and cross-disorder Pan-NDD discovery tables.",
+  "core_tables": {
+    "studies_unified.tsv": {
+      "primary_key": [
+        "study_id"
+      ],
+      "foreign_keys": []
+    },
+    "donors_unified.tsv": {
+      "primary_key": [
+        "donor_uid"
+      ],
+      "foreign_keys": [
+        {
+          "column": "study_id",
+          "references": "studies_unified.study_id"
+        }
+      ]
+    },
+    "biospecimens_unified.tsv": {
+      "primary_key": [
+        "biospecimen_uid"
+      ],
+      "foreign_keys": [
+        {
+          "column": "donor_uid",
+          "references": "donors_unified.donor_uid"
+        },
+        {
+          "column": "study_id",
+          "references": "studies_unified.study_id"
+        }
+      ]
+    },
+    "assay_records_unified.tsv.gz": {
+      "primary_key": [
+        "assay_record_uid"
+      ],
+      "foreign_keys": [
+        {
+          "column": "biospecimen_uid",
+          "references": "biospecimens_unified.biospecimen_uid"
+        },
+        {
+          "column": "donor_uid",
+          "references": "donors_unified.donor_uid"
+        },
+        {
+          "column": "study_id",
+          "references": "studies_unified.study_id"
+        }
+      ]
+    },
+    "overlap_edges_unified.tsv": {
+      "primary_key": [
+        "edge_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "study_id_a",
+          "references": "studies_unified.study_id"
+        },
+        {
+          "column": "study_id_b",
+          "references": "studies_unified.study_id"
+        }
+      ]
+    },
+    "modeling_blocking_manifest.tsv": {
+      "primary_key": [
+        "entity_level",
+        "study_id",
+        "record_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "study_id",
+          "references": "studies_unified.study_id"
+        }
+      ]
+    }
+  },
+  "distribution_files": [
+    {
+      "file": "studies_unified.tsv",
+      "size_mb": 0.48,
+      "sha256": "f6238897b686acc8a50361c30e7b8885be9bfa6a9eaad052666080a7c7b2bdaf"
+    },
+    {
+      "file": "donors_unified.tsv",
+      "size_mb": 7.34,
+      "sha256": "ce683f0c1ccba474fe19d1bf30cfa9acb821237a2171fddfa8c52779d43630cd"
+    },
+    {
+      "file": "biospecimens_unified.tsv",
+      "size_mb": 7.02,
+      "sha256": "efbb2a7640dcf4609de684fc3fa0ef891e46deb3e21a26adcfcff6aa1c4794f7"
+    },
+    {
+      "file": "assay_records_unified.tsv.gz",
+      "size_mb": 0.92,
+      "sha256": "0acc26a9a8c657e380812bafb0c18a473beb34007b3a9ae9eed3acec4ead48ac"
+    },
+    {
+      "file": "overlap_edges_unified.tsv",
+      "size_mb": 4.24,
+      "sha256": "107c94d7d4c73de19fb51fc9b0b01a577f097fcdb1f069ef5fe451cdaec9a79c"
+    },
+    {
+      "file": "modeling_blocking_manifest.tsv",
+      "size_mb": 0.71,
+      "sha256": "8a4888e86c87d69220c8385dbb5fc9ae5d7006ae4f873aac001b08d00ed07668"
+    },
+    {
+      "file": "license_redistribution_matrix.tsv",
+      "size_mb": 0.0,
+      "sha256": "5c33390fd371c08023f78b5da786cd45dd45c52535849885df87e7b1e3290d19"
+    },
+    {
+      "file": "studies_excluded_unified.tsv",
+      "size_mb": 0.02,
+      "sha256": "78329cad9daba5607bbeb4a326d98a2c197c12423675da931f368de3cc244bbd"
+    },
+    {
+      "file": "field_privacy_governance_matrix.tsv",
+      "size_mb": 0.0,
+      "sha256": "ad64a875cebc03e580864ef80257f0015dc99720ed2a82dc80653c088b0886ea"
+    },
+    {
+      "file": "donor_linking_feasibility_summary.tsv",
+      "size_mb": 0.0,
+      "sha256": "fb4baaf7003f9e550b656962a053128a0ca8c1ea76da71a5030aa2852f53863f"
+    },
+    {
+      "file": "data_dictionary.tsv",
+      "size_mb": 0.01,
+      "sha256": "58f4cea79d80f2d62529df724bb83693d1023a693907e8eb80c042e18fb284d7"
+    },
+    {
+      "file": "external_reference_reconciliation.tsv",
+      "size_mb": 0.01,
+      "sha256": "bfbd2dc81ecbf99f2939bc69aa3a03304b2576b93d3ec7af63b0aecb8c9e9767"
+    },
+    {
+      "file": "grade_a1_clinical_usability_matrix.tsv",
+      "size_mb": 0.02,
+      "sha256": "949bcd34e28e5385ae75d3d22e9fafa95af9e1f7b1adcb6ab2b8cb86ddd79767"
+    },
+    {
+      "file": "corpus_design_gain_s0_s3.tsv",
+      "size_mb": 0.02,
+      "sha256": "77b6fd504b0e6cbfec799e4f8bc783235a7c6579be9842337fa5c5a413677980"
+    },
+    {
+      "file": "pd_12_signature_portability_matrix.tsv",
+      "size_mb": 0.04,
+      "sha256": "77af844bcb782386490db6c401b7c171e852417eaf1ae72f4cd707ff8d0ecef8"
+    },
+    {
+      "file": "pan_ndd_shared_signature_genes.tsv",
+      "size_mb": 0.01,
+      "sha256": "8f86e638e04e07b317c5c757c029cfdce24cc2fe1077c4617669a079059b53ed"
+    },
+    {
+      "file": "pan_ndd_intervention_axis_projections.tsv",
+      "size_mb": 0.0,
+      "sha256": "7e9e8d6760690cb5b31742fae85d1d72cf65527c6065ac12bd2cfc406b73b749"
+    }
+  ]
+}

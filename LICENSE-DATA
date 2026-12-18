@@ -1,0 +1,11 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Curated FAIR metadata tables, donor provenance edges, modeling blocking manifests,
+and derived methodological benchmark summaries in `downloads/` are distributed under
+the Creative Commons Attribution 4.0 International License
+(https://creativecommons.org/licenses/by/4.0/).
+
+Upstream data access and redistribution boundaries remain governed by each source
+repository (GEO/ENA public domain, PRIDE CC0, ArrayExpress/PRIDE EBI terms, and
+metadata-index-only references for 274 controlled-access studies without
+redistributing protected genotypes or private donor identifiers).

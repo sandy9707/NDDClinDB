@@ -1,0 +1,19 @@
+license_tier	repository	access_tier	n_studies	n_assays_eligible	redistribution_note
+Captcha_Restricted_IndexOnly	CNCB_GSA_Human	captcha_constrained	18	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	AD_Workbench	controlled_DAC	1	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	AMP-PD	controlled_DAC	9	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	ASAP_CRN	controlled_DAC	1	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	ATR_A4_LEARN	controlled_DAC	1	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	CNCB_GSA_Human	controlled_DAC	27	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	EGA	controlled_DAC	59	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	GP2	controlled_DAC	1	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	LONI_ADNI	controlled_DAC	1	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	NIAGADS_DSS	controlled_DAC	95	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	Synapse_ADKP	controlled_DAC	4	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Controlled_MetadataIndexOnly	dbGaP	controlled_DAC	55	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Open_AE_EBI_Terms_MetadataOnly_Raw	ArrayExpress	open_public	29	982	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Open_GEO_ENA_PublicDomain	BioProject_SRA	open_public	22	682	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Open_GEO_ENA_PublicDomain	GEO	open_public	498	48432	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Open_NIAGADS_Terms_SummaryIndexOnly	NIAGADS_DSS	open_public_summary	2	0	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Open_PRIDE_CC0	PRIDE	open_public	102	3760	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository
+Open_PRIDE_EBI_Terms	PRIDE	open_public	10	10	Metadata/index redistribution allowed under source terms; raw molecular/controlled files via source repository

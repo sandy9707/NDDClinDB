@@ -1,0 +1,100 @@
+table	field_name	nullable	public_privacy_rule	description
+studies_unified.tsv	study_id	no	Canonical FAIR study catalog	Primary canonical repository accession (GEO, ArrayExpress, PRIDE, BioProject, dbGaP, EGA, NIAGADS, GSA-Human, or consortium ID)
+studies_unified.tsv	disease_scope	no	Canonical FAIR study catalog	Target disease memberships across AD, PD, ALS (semicolon-delimited for multi-disorder studies)
+studies_unified.tsv	primary_disease_anchor	no	Canonical FAIR study catalog	Primary curation disease stream from which the study entered reconciliation
+studies_unified.tsv	orig_upstream_dbs	no	Canonical FAIR study catalog	Upstream disease-specific source catalogs contributing this accession
+studies_unified.tsv	disease_provenance	no	Canonical FAIR study catalog	Origin structure (SingleDisease_Anchored, MultiDisease_CatalogOverlap, or SampleVerified_CrossDisease)
+studies_unified.tsv	sample_verified_disease_arms	no	Canonical FAIR study catalog	Specimen-level curated disease arm breakdown across open sample-enumerated cohorts
+studies_unified.tsv	arm_completeness_note	yes	Canonical FAIR study catalog	Summary of target-arm verification status and non-target comparator presence
+studies_unified.tsv	upstream_ids_merged	no	Canonical FAIR study catalog	Mirror or BioProject identifiers consolidated under the canonical accession
+studies_unified.tsv	reclassified_dbgap_id	yes	Canonical FAIR study catalog	Parent controlled dbGaP accession where an ENA BioProject explicitly mirrored dbGaP metadata
+studies_unified.tsv	independent_cohort_cluster_id	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Study-level recruitment/publication cluster block (STUDY_LEVEL_INDEX_ONLY for restricted tiers in public exports)
+studies_unified.tsv	repository	no	Canonical FAIR study catalog	Source archive name
+studies_unified.tsv	access_tier	no	Canonical FAIR study catalog	open_public vs controlled_DAC / captcha_constrained
+studies_unified.tsv	enumeration_tier	no	Canonical FAIR study catalog	Sample-level assessability vs metadata-only / controlled status
+studies_unified.tsv	modality	no	Canonical FAIR study catalog	Molecular data modality (Transcriptomics_Microarray, Transcriptomics_RNAseq, Epigenomics_Array, Proteomics, etc.)
+studies_unified.tsv	compartment_summary	no	Canonical FAIR study catalog	Anatomical tissue or biofluid compartments sampled (CNS_Brain, CSF, Peripheral_Blood, PBMC)
+studies_unified.tsv	clinical_grade	no	Canonical FAIR study catalog	Deterministic clinical readiness tier (Grade_A1 > Grade_A2 > Grade_B > Grade_C > Grade_D > not_assessable)
+studies_unified.tsv	grade_a1_subclass	no	Canonical FAIR study catalog	Clinical trial vs observational drug-linked exposure subclass within Grade A1
+studies_unified.tsv	drug_sample_linked	no	Canonical FAIR study catalog	Boolean indicator whether sample records contain resolvable drug exposure metadata
+studies_unified.tsv	drug_interventional_study	no	Canonical FAIR study catalog	Boolean indicator whether cohort represents an interventional pharmacological trial
+studies_unified.tsv	has_nonpharm_intervention	no	Canonical FAIR study catalog	Boolean indicator for DBS or non-pharmacological interventional arms
+studies_unified.tsv	has_longitudinal_visits	no	Canonical FAIR study catalog	Boolean indicator for repeated patient/biospecimen visit timepoints
+studies_unified.tsv	has_neuropath_stage	no	Canonical FAIR study catalog	Boolean indicator for neuropathological staging (Braak/CERAD/Thal/ABC)
+studies_unified.tsv	has_severity_scale	no	Canonical FAIR study catalog	Boolean indicator for standardized clinical severity scales (MMSE/UPDRS/ALSFRS-R/CDR)
+studies_unified.tsv	has_genotype_strat	no	Canonical FAIR study catalog	Boolean indicator for APOE, C9orf72, SOD1, LRRK2, GBA, or genetic carrier stratification
+studies_unified.tsv	n_raw_assays	no	Canonical FAIR study catalog	Raw sample metadata rows harvested
+studies_unified.tsv	n_eligible_assays	no	Canonical FAIR study catalog	Eligible in situ human assays passing eligibility and deduplication criteria
+studies_unified.tsv	n_biospecimens	no	Canonical FAIR study catalog	Distinct biospecimen records linked within study
+studies_unified.tsv	n_unique_donors_within_study	no	Canonical FAIR study catalog	Unique within-study donor entries after subject/title consolidation
+studies_unified.tsv	shared_brain_bank_provenance_risk	no	Canonical FAIR study catalog	Boolean flag marking shared brain-bank provenance risk requiring block separation
+studies_unified.tsv	license_tier	no	Canonical FAIR study catalog	Granular source redistribution policy tier
+studies_unified.tsv	license_raw	no	Canonical FAIR study catalog	Verbatim upstream repository terms category
+studies_unified.tsv	redistribution_scope	no	Canonical FAIR study catalog	Permitted public redistribution scope
+studies_unified.tsv	pmid	yes	Canonical FAIR study catalog	PubMed identifier where linked
+studies_unified.tsv	title	no	Canonical FAIR study catalog	Sanitized public study title
+studies_unified.tsv	clinical_grade_evidence	yes	Canonical FAIR study catalog	Audit provenance string supporting clinical grade classification
+donors_unified.tsv	donor_uid	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Within-study canonical donor identifier (masked in public export for restricted cohorts)
+donors_unified.tsv	study_id	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Primary canonical repository accession (GEO, ArrayExpress, PRIDE, BioProject, dbGaP, EGA, NIAGADS, GSA-Human, or consortium ID)
+donors_unified.tsv	disease_scope	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Target disease memberships across AD, PD, ALS (semicolon-delimited for multi-disorder studies)
+donors_unified.tsv	primary_diagnosis_std	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Harmonized diagnostic group (AD, PD, ALS, Ctrl, NonTarget_Comparator, etc.)
+donors_unified.tsv	sex	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Reported biological sex where available
+donors_unified.tsv	age	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Age top-coded to 90+ under HIPAA Safe-Harbor rules in public downloads
+donors_unified.tsv	genotype_std	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Harmonized genetic risk/mutation status
+donors_unified.tsv	public_donor_token	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Sanitized public donor/case token (case quasi-identifiers Generalized/Redacted)
+donors_unified.tsv	donor_cluster_id_provisional	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Connected-component blocking cluster identifier
+donors_unified.tsv	donor_identity_tier	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Five-level provenance identity tier
+donors_unified.tsv	donor_linking_feasibility_category	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Donor-linking feasibility class (verified_explicit_or_multiassay_linked, locally_resolvable_after_harmonization, intrinsically_unresolvable_per_assay_proxy)
+biospecimens_unified.tsv	biospecimen_uid	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Distinct study::specimen key
+biospecimens_unified.tsv	donor_uid	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Within-study canonical donor identifier (masked in public export for restricted cohorts)
+biospecimens_unified.tsv	study_id	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Primary canonical repository accession (GEO, ArrayExpress, PRIDE, BioProject, dbGaP, EGA, NIAGADS, GSA-Human, or consortium ID)
+biospecimens_unified.tsv	disease_scope	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Target disease memberships across AD, PD, ALS (semicolon-delimited for multi-disorder studies)
+biospecimens_unified.tsv	arm_scope	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Target-disease vs non_target_comparator_arm classification
+biospecimens_unified.tsv	compartment_std	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Standardized tissue/biofluid compartment
+biospecimens_unified.tsv	tissue_subregion	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Anatomical subregion or biofluid fraction
+biospecimens_unified.tsv	visit_timepoint	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Visit or timepoint label
+biospecimens_unified.tsv	intervention_class	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Pharmacological or non-pharmacological intervention class
+biospecimens_unified.tsv	drug_exposure_std	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Harmonized drug or comparator exposure label
+biospecimens_unified.tsv	pathology_stage	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Sanitized neuropathological staging note
+biospecimens_unified.tsv	severity_scale	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Sanitized clinical severity scale value
+biospecimens_unified.tsv	eligibility_status	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	eligible vs quarantined_* audit disposition
+assay_records_unified.tsv.gz	assay_record_uid	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Primary unique key for each assay record (study_id::canonical_source_record_id)
+assay_records_unified.tsv.gz	source_record_id	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Repository sample/run/assay identifier
+assay_records_unified.tsv.gz	biospecimen_uid	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Distinct study::specimen key
+assay_records_unified.tsv.gz	donor_uid	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Within-study canonical donor identifier (masked in public export for restricted cohorts)
+assay_records_unified.tsv.gz	study_id	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Primary canonical repository accession (GEO, ArrayExpress, PRIDE, BioProject, dbGaP, EGA, NIAGADS, GSA-Human, or consortium ID)
+assay_records_unified.tsv.gz	disease_scope	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Target disease memberships across AD, PD, ALS (semicolon-delimited for multi-disorder studies)
+assay_records_unified.tsv.gz	arm_scope	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Target-disease vs non_target_comparator_arm classification
+assay_records_unified.tsv.gz	repository	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Source archive name
+assay_records_unified.tsv.gz	modality	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Molecular data modality (Transcriptomics_Microarray, Transcriptomics_RNAseq, Epigenomics_Array, Proteomics, etc.)
+assay_records_unified.tsv.gz	platform_id	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	GEO GPL / array / sequencing platform identifier
+assay_records_unified.tsv.gz	sample_title	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Sanitized repository sample title
+assay_records_unified.tsv.gz	drug_exposure_std	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Harmonized drug or comparator exposure label
+assay_records_unified.tsv.gz	visit_timepoint	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Visit or timepoint label
+assay_records_unified.tsv.gz	pathology_stage	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Sanitized neuropathological staging note
+assay_records_unified.tsv.gz	severity_scale	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Sanitized clinical severity scale value
+assay_records_unified.tsv.gz	sex	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Reported biological sex where available
+assay_records_unified.tsv.gz	age	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Age top-coded to 90+ under HIPAA Safe-Harbor rules in public downloads
+assay_records_unified.tsv.gz	diagnosis_std	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Sample-level harmonized diagnosis label
+assay_records_unified.tsv.gz	compartment_std	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Standardized tissue/biofluid compartment
+assay_records_unified.tsv.gz	eligibility_status	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	eligible vs quarantined_* audit disposition
+assay_records_unified.tsv.gz	metadata_source_layer	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Origin metadata layer (GEO_Matrix, AE_SDRF, PRIDE_SDRF, ENA_Run, etc.)
+overlap_edges_unified.tsv	edge_id	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Unique provenance edge identifier
+overlap_edges_unified.tsv	edge_type	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Eight-category overlap mechanism
+overlap_edges_unified.tsv	edge_disposition	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Block_CrossStudy_Split, Whitelist_Confirmed_CrossStudy_Collapse, Supporting_CohortLineage_Probable_Only, or Informational_Metadata_Only
+overlap_edges_unified.tsv	study_id_a	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Source study ID A
+overlap_edges_unified.tsv	record_id_a	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Source record ID A (sanitized)
+overlap_edges_unified.tsv	study_id_b	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Source study ID B
+overlap_edges_unified.tsv	record_id_b	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Source record ID B (sanitized)
+overlap_edges_unified.tsv	disease_pair	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Cross-study disorder pair label
+overlap_edges_unified.tsv	confidence_tier	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Tier1_Confirmed, Tier2_CohortLineage_Probable, Tier3_SharedBiobank_Risk, Structural, or Refuted
+overlap_edges_unified.tsv	donor_or_cohort_token	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Redacted public token / Tier-2 class tag
+overlap_edges_unified.tsv	pearson_r	yes	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Pairwise expression Pearson correlation where computed
+overlap_edges_unified.tsv	evidence_basis	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Sanitized provenance link justification
+modeling_blocking_manifest.tsv	entity_level	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Study vs Sample row level inside blocking manifest
+modeling_blocking_manifest.tsv	study_id	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Primary canonical repository accession (GEO, ArrayExpress, PRIDE, BioProject, dbGaP, EGA, NIAGADS, GSA-Human, or consortium ID)
+modeling_blocking_manifest.tsv	record_id	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Study or assay record identifier
+modeling_blocking_manifest.tsv	disease_scope	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Target disease memberships across AD, PD, ALS (semicolon-delimited for multi-disorder studies)
+modeling_blocking_manifest.tsv	recommended_group_id	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Group/block ID to pass into StratifiedGroupKFold or CR1 clustering
+modeling_blocking_manifest.tsv	provenance_risk_tier	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Provenance risk severity class
+modeling_blocking_manifest.tsv	blocking_action	no	HIPAA Safe-Harbor 90+ / Quasi-ID scrubbed / License-gated	Recommended split enforcement rule

@@ -1,0 +1,25 @@
+intervention_axis	disease_axis	n_genes_official_hgnc_common	spearman_rho	cosine_sim	p_donor_perm_two_sided	perm_method	unadjusted_gene_p_descriptive_only	q_bh_donor_perm
+IL2_2MIU_RCT_ALS_Blood_DiD	AD_Blood_MeanT	4148	-0.2853	-0.2632	0.08728	400 donor-label permutations (n=24 paired donors)	1.6827080126725854e-78	0.367652
+IL2_2MIU_RCT_ALS_Blood_DiD	PD_Blood_MeanT	4148	-0.214	-0.1558	0.09975	400 donor-label permutations (n=24 paired donors)	3.647191279116259e-44	0.367652
+IL2_2MIU_RCT_ALS_Blood_DiD	ALS_Blood_MeanT	4148	0.0301	0.0603	0.89277	400 donor-label permutations (n=24 paired donors)	0.052889365886356135	0.992519
+IL2_2MIU_RCT_ALS_Blood_DiD	PanNDD_Blood_MeanT	4148	-0.1711	-0.1254	0.1596	400 donor-label permutations (n=24 paired donors)	1.23969573505182e-28	0.478803
+IL2_2MIU_RCT_ALS_Blood_DiD	AD_Brain_MeanT	4148	-0.0943	-0.1757	0.05736	400 donor-label permutations (n=24 paired donors)	1.1685800856163819e-09	0.34414
+IL2_2MIU_RCT_ALS_Blood_DiD	PD_Brain_MeanT	4148	-0.1525	-0.2541	0.10723	400 donor-label permutations (n=24 paired donors)	5.17094784065073e-23	0.367652
+IL2_2MIU_RCT_ALS_Blood_DiD	ALS_Brain_MeanT	4148	0.1313	0.0982	0.58354	400 donor-label permutations (n=24 paired donors)	2.1003719217901772e-17	0.992519
+IL2_2MIU_RCT_ALS_Blood_DiD	PanNDD_Brain_MeanT	4148	0.0213	-0.0893	0.89277	400 donor-label permutations (n=24 paired donors)	0.1700250822662655	0.992519
+DBS_Paired_PD_Blood	AD_Blood_MeanT	4148	0.0493	0.0389	0.875	Exact 512 paired donor sign-flips (n=9 paired donors)	0.0014971432933995074	0.992519
+DBS_Paired_PD_Blood	PD_Blood_MeanT	4148	-0.1223	0.0219	0.48047	Exact 512 paired donor sign-flips (n=9 paired donors)	2.7315119414731056e-15	0.992519
+DBS_Paired_PD_Blood	ALS_Blood_MeanT	4148	-0.2634	-0.1152	0.34766	Exact 512 paired donor sign-flips (n=9 paired donors)	8.247770634112524e-67	0.834375
+DBS_Paired_PD_Blood	PanNDD_Blood_MeanT	4148	-0.2304	-0.076	0.20312	Exact 512 paired donor sign-flips (n=9 paired donors)	4.0846809633661297e-51	0.541667
+DBS_Paired_PD_Blood	AD_Brain_MeanT	4148	-0.0254	-0.2369	0.63672	Exact 512 paired donor sign-flips (n=9 paired donors)	0.10158318939412443	0.992519
+DBS_Paired_PD_Blood	PD_Brain_MeanT	4148	-0.059	-0.3579	0.73047	Exact 512 paired donor sign-flips (n=9 paired donors)	0.00014443034951743835	0.992519
+DBS_Paired_PD_Blood	ALS_Brain_MeanT	4148	-0.0832	-0.066	0.78125	Exact 512 paired donor sign-flips (n=9 paired donors)	7.930639434429778e-08	0.992519
+DBS_Paired_PD_Blood	PanNDD_Brain_MeanT	4148	-0.1006	-0.2734	0.61328	Exact 512 paired donor sign-flips (n=9 paired donors)	8.559479777187114e-11	0.992519
+ObsDrug_RilutekNAC_ALS_Cortex	AD_Blood_MeanT	4148	0.0057	-0.0001	0.96509	400 donor permutations (n=31 ALS cortex donors)	0.7149517415154489	0.992519
+ObsDrug_RilutekNAC_ALS_Cortex	PD_Blood_MeanT	4148	0.0111	-0.0004	0.57855	400 donor permutations (n=31 ALS cortex donors)	0.47551717890863393	0.992519
+ObsDrug_RilutekNAC_ALS_Cortex	ALS_Blood_MeanT	4148	-0.0012	-0.0081	0.98504	400 donor permutations (n=31 ALS cortex donors)	0.9360577646718042	0.992519
+ObsDrug_RilutekNAC_ALS_Cortex	PanNDD_Blood_MeanT	4148	-0.0036	-0.0073	0.93516	400 donor permutations (n=31 ALS cortex donors)	0.8145431910393479	0.992519
+ObsDrug_RilutekNAC_ALS_Cortex	AD_Brain_MeanT	4148	0.3197	0.286	0.00249	400 donor permutations (n=31 ALS cortex donors)	3.1693966862945807e-99	0.05985
+ObsDrug_RilutekNAC_ALS_Cortex	PD_Brain_MeanT	4148	0.284	0.2256	0.01746	400 donor permutations (n=31 ALS cortex donors)	8.905471906624352e-78	0.209476
+ObsDrug_RilutekNAC_ALS_Cortex	ALS_Brain_MeanT	4148	-0.0032	0.0143	0.99252	400 donor permutations (n=31 ALS cortex donors)	0.8385247387569635	0.992519
+ObsDrug_RilutekNAC_ALS_Cortex	PanNDD_Brain_MeanT	4148	0.2231	0.2138	0.04988	400 donor permutations (n=31 ALS cortex donors)	6.287434538722541e-48	0.34414

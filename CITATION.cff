@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use NDDClinDB, please cite the unified FAIR database resource."
+title: "NDDClinDB: Pan-Neurodegenerative Clinical Governance, Donor Provenance, and Validation Benchmark Resource"
+version: "2.0.0"
+date-released: "2026-12-15"
+license: "MIT"
+keywords:
+  - neurodegeneration
+  - Alzheimer's disease
+  - Parkinson's disease
+  - amyotrophic lateral sclerosis
+  - donor provenance
+  - data leakage
+  - FAIR data
+abstract: "Pan-neurodegenerative FAIR clinical-omics governance and leakage-auditing resource reconciling 935 human cohorts and 53866 eligible profiles across AD, PD, and ALS."

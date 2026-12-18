@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NDDClinDB | Pan-Neurodegenerative Clinical Governance, Provenance &amp; Validation Portal</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #d8e0eb;
+      --accent: #0f4c81;
+      --ad: #2563eb;
+      --pd: #0d9488;
+      --als: #b45309;
+      --cross: #6d28d9;
+      --danger: #b91c1c;
+      --warn: #b45309;
+      --ok: #15803d;
+      --slate: #334155;
+      --radius: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 40; box-shadow: 0 1px 4px rgba(15,23,42,0.04); }
+    .nav-wrap { max-width: 1380px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-badge { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #0f4c81, #0d9488); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 13px; letter-spacing: -0.02em; }
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+    .disease-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all .15s; }
+    .pill:hover:not(:disabled) { border-color: var(--accent); }
+    .pill:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pill[data-dis="AD"].active { background: var(--ad); border-color: var(--ad); }
+    .pill[data-dis="PD"].active { background: var(--pd); border-color: var(--pd); }
+    .pill[data-dis="ALS"].active { background: var(--als); border-color: var(--als); }
+    .pill[data-dis="CROSS"].active { background: var(--cross); border-color: var(--cross); }
+    .sec-nav { max-width: 1380px; margin: 0 auto; padding: 0 24px; display: flex; gap: 20px; border-top: 1px solid #eef2f6; overflow-x: auto; }
+    .sec-link { display: inline-block; padding: 9px 2px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .sec-link:hover, .sec-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+    main { max-width: 1380px; margin: 22px auto; padding: 0 24px 64px; }
+    #portal-error-banner { display: none; padding: 14px 18px; border-radius: var(--radius); background: #fef2f2; border: 2px solid #dc2626; color: #7f1d1d; font-weight: 600; font-size: 14px; margin-bottom: 18px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 17px; }
+    .kpi .lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 27px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .kpi .sub { font-size: 12px; color: var(--muted); }
+    .open-strip { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 16px; margin-bottom: 12px; font-size: 12.5px; color: var(--slate); display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 22px; scroll-margin-top: 116px; }
+    .card h2 { margin: 0 0 6px; font-size: 17.5px; font-weight: 700; }
+    .card h3 { margin: 14px 0 6px; font-size: 14.5px; font-weight: 700; }
+    .card p.desc { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+    .notice-amber { background: #fffbeb; border: 1px solid #f59e0b; color: #78350f; border-radius: 8px; padding: 10px 14px; font-size: 12.8px; margin-bottom: 14px; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .flag-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 12px; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; font-size: 12.5px; }
+    .flag-item { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 500; user-select: none; }
+    .flag-item input[type="checkbox"] { width: auto; margin: 0; accent-color: var(--accent); cursor: pointer; }
+    input, select, textarea { font-family: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); width: 100%; }
+    input:disabled, select:disabled, textarea:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+    textarea { font-family: var(--font-mono); min-height: 78px; resize: vertical; }
+    .btn { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity .15s; text-decoration: none; display: inline-block; }
+    .btn:hover:not(:disabled) { opacity: 0.9; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+    .btn.small { padding: 5px 10px; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef2f6; vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #f8fafc; position: sticky; top: 0; z-index: 2; }
+    tr:hover td { background: #f8fafd; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; font-family: var(--font-mono); margin: 1px 2px; }
+    .b-a1 { background: #dcfce7; color: #166534; }
+    .b-a2 { background: #fef3c7; color: #92400e; }
+    .b-b { background: #dbeafe; color: #1e40af; }
+    .b-c { background: #e0e7ff; color: #3730a3; }
+    .b-d { background: #f1f5f9; color: #475569; }
+    .b-na { background: #fee2e2; color: #991b1b; }
+    .b-cross { background: #f3e8ff; color: #6b21a8; }
+    .b-risk { background: #ffedd5; color: #9a3412; }
+    .b-flag { background: #e2e8f0; color: #1e293b; }
+    .mono { font-family: var(--font-mono); font-size: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+    .split-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 10px; }
+    .verdict-banner { padding: 14px 16px; border-radius: 10px; font-size: 13.5px; margin-top: 14px; border: 2px solid var(--line); }
+    .v-BLOCKED { background: #fef2f2; border-color: #dc2626; color: #7f1d1d; }
+    .v-NOT_ESTIMABLE { background: #f1f5f9; border-color: #64748b; color: #1e293b; }
+    .v-REVIEW_REQUIRED { background: #fffbeb; border-color: #d97706; color: #78350f; }
+    .v-NO_KNOWN_CONFLICT { background: #f0fdf4; border-color: #16a34a; color: #14532d; }
+    .layer-box { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fafbfc; }
+    .layer-box h4 { margin: 0 0 6px; font-size: 13.5px; }
+    .bar-row { margin-bottom: 8px; }
+    .bar-lbl { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 3px; }
+    .bar-track { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 5px; }
+    .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 10px; flex-wrap: wrap; }
+    pre.code-snip { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; font-size: 11.6px; font-family: var(--font-mono); margin: 6px 0; max-height: 360px; }
+    .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); background: var(--surface); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <div class="logo-badge">NDD</div>
+      <div>
+        <h1>NDDClinDB <span style="font-weight:400;color:var(--muted)">v2.0</span></h1>
+        <p>Pan-Neurodegenerative (AD &middot; PD &middot; ALS) Clinical Governance, Donor Provenance &amp; Validation Portal</p>
+      </div>
+    </div>
+    <div class="disease-pills" id="diseaseSwitcher">
+      <button class="pill active requires-data" data-dis="ALL">All NDD</button>
+      <button class="pill requires-data" data-dis="AD">AD</button>
+      <button class="pill requires-data" data-dis="PD">PD</button>
+      <button class="pill requires-data" data-dis="ALS">ALS</button>
+      <button class="pill requires-data" data-dis="CROSS">Cross-Disease / Multi-Arm</button>
+    </div>
+  </div>
+  <nav class="sec-nav">
+    <a class="sec-link active" href="#sec-auditor">Provenance Auditor</a>
+    <a class="sec-link" href="#sec-explorer">Study Explorer</a>
+    <a class="sec-link" href="#sec-genes">Cross-NDD Gene Explorer</a>
+    <a class="sec-link" href="#sec-interventions">Intervention Response</a>
+    <a class="sec-link" href="#sec-benchmarks">Negative Controls &amp; Benchmarks</a>
+    <a class="sec-link" href="#sec-downloads">FAIR Schema, Citation &amp; Downloads</a>
+  </nav>
+</header>
+
+<main>
+  <div id="portal-error-banner" role="alert"></div>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+  <section class="open-strip" id="openPublicSummary">Loading Open Public Summary...</section>
+  <section class="open-strip" id="feasibilityStrip" style="background:#f8fafc;margin-bottom:22px;">Loading Donor Feasibility Taxonomy...</section>
+
+  <!-- 1. Provenance Auditor + Runnable Split Code Generator -->
+  <section class="card" id="sec-auditor">
+    <h2>Train/Test Provenance Auditor &amp; Executable Split Generator</h2>
+    <p class="desc">Screen candidate Train vs. Test accession lists prior to training or meta-analysis. Resolves repository aliases, detects direct and transitive cross-study donor blocks, quarantines cross-disease comparator arms, separates advisory DNAm lineage edges from confirmed blocks, and generates runnable Python &amp; R donor-blocked split scripts.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button class="btn small secondary demo-fw requires-data" id="btn-demo-62283" data-train="GSE29676, GSE29654" data-test="GSE62283" data-dis="PD">Load GSE62283 Leakage Demo</button>
+      <button class="btn small secondary demo-fw requires-data" id="btn-demo-emory" data-train="GSE193391" data-test="PXD055796, GSE26927" data-dis="ALL">Demo 2: Emory AD-ALS Case + BrainNet</button>
+      <button class="btn small secondary demo-fw requires-data" id="btn-demo-transitive" data-train="GSE20186" data-test="GSE264050" data-dis="PD">Demo 3: Transitive PD Bridge (2-Hop)</button>
+      <button class="btn small secondary demo-fw requires-data" id="btn-demo-dnam" data-train="GSE72774" data-test="GSE111629" data-dis="PD">Demo 4: Advisory DNAm Lineage (508 Edges)</button>
+      <button class="btn small secondary demo-fw requires-data" id="btn-demo-proxy" data-train="GSE63060" data-test="GSE63061" data-dis="AD">Demo 5: AD Blood Batches (Proxy Caveat)</button>
+    </div>
+    <div class="split-inputs">
+      <div>
+        <label for="audit-train-input" class="mono" style="font-weight:700;">Train / Discovery Accessions</label>
+        <textarea id="audit-train-input" class="requires-data" placeholder="e.g., GSE29676, GSE29654 or GSE20168, E-GEOD-19332"></textarea>
+      </div>
+      <div>
+        <label for="audit-test-input" class="mono" style="font-weight:700;">Test / External Validation Accessions</label>
+        <textarea id="audit-test-input" class="requires-data" placeholder="e.g., GSE62283 or GSE264050"></textarea>
+      </div>
+      <div>
+        <label for="audit-disease-select" class="mono" style="font-weight:700;">Target Analysis Disease</label>
+        <select id="audit-disease-select" class="requires-data" style="margin-top:4px;">
+          <option value="ALL">Pan-NDD / Any Target Disease</option>
+          <option value="AD">Alzheimer's Disease (AD)</option>
+          <option value="PD">Parkinson's Disease (PD)</option>
+          <option value="ALS">Amyotrophic Lateral Sclerosis (ALS)</option>
+        </select>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button class="btn requires-data" id="btnRunAuditor">Run Train/Test Provenance Audit</button>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+      <button class="btn small secondary requires-data" id="dl-audit-json" disabled>Download audit_report.json</button>
+      <button class="btn small secondary requires-data" id="dl-split-manifest" disabled>Download split_manifest.tsv</button>
+      <button class="btn small secondary requires-data" id="dl-conflict-evidence" disabled>Download conflict_evidence.tsv</button>
+      <button class="btn small secondary requires-data" id="dl-split-py" disabled>Download run_grouped_split.py</button>
+      <button class="btn small secondary requires-data" id="dl-split-r" disabled>Download run_grouped_split.R</button>
+    </div>
+    <div id="auditor-results"></div>
+  </section>
+
+  <!-- 2. Study & Clinical Readiness Explorer -->
+  <section class="card" id="sec-explorer">
+    <h2>Study &amp; Clinical Readiness Explorer</h2>
+    <p class="desc">Filter canonical human clinical-omics studies across deterministic Grade A1–D + not_assessable tiers, 7 curated clinical annotation axes, open-public vs. controlled boundaries, and cross-disease provenance clusters.</p>
+    <div class="filters">
+      <input id="fSearch" class="requires-data" type="text" placeholder="Search study ID, PMID, title, alias..." />
+      <select id="fGrade" class="requires-data">
+        <option value="">All Clinical Grades</option>
+        <option value="Grade_A1">Grade_A1 (Sample Drug-Linked)</option>
+        <option value="Grade_A2">Grade_A2 (Non-Pharm / DBS)</option>
+        <option value="Grade_B">Grade_B (Longitudinal / Survival)</option>
+        <option value="Grade_C">Grade_C (Pathology / Severity)</option>
+        <option value="Grade_D">Grade_D (Case-Control Only)</option>
+        <option value="not_assessable">not_assessable (DAC / No-SDRF / Meta)</option>
+      </select>
+      <select id="fRepo" class="requires-data"><option value="">All Repositories</option></select>
+      <select id="fMod" class="requires-data"><option value="">All Modalities</option></select>
+      <select id="fComp" class="requires-data"><option value="">All Compartments</option></select>
+      <select id="fAccess" class="requires-data">
+        <option value="">All Access Tiers</option>
+        <option value="open_public">open_public</option>
+        <option value="controlled_DAC">controlled_DAC</option>
+        <option value="captcha_constrained">captcha_constrained</option>
+      </select>
+    </div>
+    <div class="flag-row" id="clinicalFlagRow">
+      <span class="mono" style="font-weight:700;color:var(--muted);">Clinical Axes (7):</span>
+      <label class="flag-item"><input type="checkbox" class="flag-cb requires-data" id="flag-drug" data-flag="drug" /> Drug-Linked</label>
+      <label class="flag-item"><input type="checkbox" class="flag-cb requires-data" id="flag-trial" data-flag="trial" /> Interventional Trial</label>
+      <label class="flag-item"><input type="checkbox" class="flag-cb requires-data" id="flag-nonph" data-flag="nonph" /> Non-Pharm / DBS</label>
+      <label class="flag-item"><input type="checkbox" class="flag-cb requires-data" id="flag-longit" data-flag="longit" /> Longitudinal</label>
+      <label class="flag-item"><input type="checkbox" class="flag-cb requires-data" id="flag-path" data-flag="path" /> Neuropath Stage</label>
+      <label class="flag-item"><input type="checkbox" class="flag-cb requires-data" id="flag-sev" data-flag="sev" /> Severity Scale</label>
+      <label class="flag-item"><input type="checkbox" class="flag-cb requires-data" id="flag-geno" data-flag="geno" /> Genotype Strat</label>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap">
+      <span id="tableCount" class="mono" style="color:var(--muted)">Loading...</span>
+      <button class="btn small secondary requires-data" id="btnExportFilteredManifest">Export Conditional Blocking Manifest (All Filtered TSV)</button>
+    </div>
+    <div style="overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Study ID</th><th>Disease &amp; Origin</th><th>Repo / Access</th><th>Clinical Grade / A1 Tier</th>
+            <th>7 Clinical Axes</th><th>Modality &amp; Tissue</th><th>Eligible Samples (Donors)</th><th>Provenance &amp; License</th><th>Title &amp; Grading Evidence</th>
+          </tr>
+        </thead>
+        <tbody id="studyTbody"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <span id="pg-info" class="mono" style="color:var(--muted)">Page 1 of 1</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn small secondary requires-data" id="pg-prev">Prev 50</button>
+        <button class="btn small secondary requires-data" id="pg-next">Next 50</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Gene-Level Cross-NDD Explorer -->
+  <section class="card" id="sec-genes">
+    <h2>Gene-Level Cross-NDD Explorer</h2>
+    <p class="desc">Query cross-disorder concordant Blood &amp; Brain signature genes (CR1 donor-clustered t-statistics across AD, PD, ALS), REML+HKSJ microglial-ferroptosis pooling (including CNS vs. Blood Q_between and cell/covariate-adjusted checks), and clinical trial pharmacodynamic marker shifts.</p>
+    <div class="filters">
+      <input id="gSearch" class="requires-data" type="text" placeholder="Search symbol (e.g., TREM2, GPNMB, PPARA, NOX4, FOXP3)..." />
+      <select id="gPanel" class="requires-data">
+        <option value="">All Gene Panels</option>
+        <option value="Microglial_Ferroptosis_11Gene">Microglial-Ferroptosis 11-Gene (REML+HKSJ)</option>
+        <option value="PanNDD_Brain_Concordant">Pan-NDD Brain Concordant (9 Uniform Cohorts)</option>
+        <option value="PanNDD_Blood_Concordant">Pan-NDD Blood Concordant (9 Cohorts)</option>
+        <option value="IL2_RCT_Pharmacodynamic_Marker">IL-2 RCT Pharmacodynamic Markers</option>
+      </select>
+      <select id="gDir" class="requires-data">
+        <option value="">All Directions</option>
+        <option value="Up_Pos">Up / Positive</option>
+        <option value="Down_Neg">Down / Negative</option>
+      </select>
+      <button class="btn small secondary requires-data" id="btnExportGenes">Export Filtered Genes TSV</button>
+    </div>
+    <div id="geneCount" class="mono" style="color:var(--muted);margin-bottom:8px;">Loading genes...</div>
+    <div style="overflow-x:auto;max-height:420px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Gene</th><th>Panel &amp; Compartment</th><th>Direction</th>
+            <th>AD / Brain REML</th><th>PD / Blood REML</th><th>ALS / Cell-Adj</th>
+            <th>Summary Score</th><th>HKSJ / Exact P</th><th>Q_between / FDR</th><th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="geneTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. Drug & Intervention-Response Explorer -->
+  <section class="card" id="sec-interventions">
+    <h2>Drug &amp; Biological Intervention-Response Explorer</h2>
+    <div class="notice-amber">
+      <strong>Scientific Scope Boundary:</strong> All intervention metrics quantify biological pharmacodynamic perturbation and transcriptional polarity relative to untreated disease signatures. Zero clinical efficacy or therapeutic benefit is claimed or extrapolated.
+    </div>
+    <div class="filters">
+      <input id="a1Search" class="requires-data" type="text" placeholder="Filter A1 cohorts by drug, accession, disease, or QA flag..." />
+      <select id="a1Sub" class="requires-data">
+        <option value="">All Grade A1 Subclasses</option>
+        <option value="A1_Drug_Trial">A1_Drug_Trial</option>
+        <option value="A1_Observational_Drug">A1_Observational_Drug</option>
+      </select>
+      <select id="intProjFilter" class="requires-data">
+        <option value="">All Perturbation Alignments &amp; Projections</option>
+        <option value="IL2">IL-2 2MIU RCT (GSE163560)</option>
+        <option value="DBS_Paired">Paired DBS (GSE347639)</option>
+        <option value="RilutekNAC">Obs. Rilutek/NAC (E-MTAB-2325)</option>
+      </select>
+    </div>
+    <div class="grid-2" id="interventionBenchmarkGrid" style="margin-bottom:16px;"></div>
+    <h3>Audited Grade A1 Drug-Linked Cohorts (n = 19)</h3>
+    <div style="overflow-x:auto;max-height:360px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;margin-bottom:16px;">
+      <table>
+        <thead>
+          <tr><th>Study ID</th><th>Disease</th><th>Drug / Agent</th><th>Subclass</th><th>Timing / Comp. Control</th><th>Donors (Assays)</th><th>Usability Tier</th><th>QA Verification &amp; Constraints</th></tr>
+        </thead>
+        <tbody id="a1Tbody"></tbody>
+      </table>
+    </div>
+    <h3>Cross-Disease Intervention-vs-Disease Alignment &amp; Untreated Projection</h3>
+    <div class="grid-2">
+      <div style="overflow-x:auto;max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;">
+        <table>
+          <thead><tr><th>Intervention Axis</th><th>Disease Target Axis</th><th>HGNC</th><th>Spearman &rho;</th><th>Cosine</th><th>p_perm</th><th>q_BH (Donor Perm)</th></tr></thead>
+          <tbody id="alignTbody"></tbody>
+        </table>
+      </div>
+      <div style="overflow-x:auto;max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;">
+        <table>
+          <thead><tr><th>Intervention Top-100</th><th>Untreated Cohort (Dis.)</th><th>n</th><th>Signed AUROC [95% CI]</th><th>q_BH (k=100 Null)</th><th>Leuk-Adj AUROC (q_BH)</th></tr></thead>
+          <tbody id="projTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Held-Out Control Benchmarks & Methodological Benchmarks -->
+  <section class="card" id="sec-benchmarks">
+    <h2>Held-Out Control Benchmarks &amp; Cross-Disorder Methodological Audits</h2>
+    <p class="desc">Empirical benchmarks spanning non-constructive held-out control residual tests, Pan-NDD shared vs. disease-specific axes, Condition A/B/C leakage ablation, REML+HKSJ cross-tissue synthesis, PD multi-gene portability vs. matched-k nulls, Banner 89-donor deduplication, and multi-region donor-blocked CV.</p>
+    <div class="grid-2" id="benchmarkGrid"></div>
+  </section>
+
+  <!-- 6. FAIR Downloads, Schema, Data Dictionary & Citation -->
+  <section class="card" id="sec-downloads">
+    <h2>FAIR Data Tables, Data Dictionary, Privacy Audit &amp; Citation</h2>
+    <p class="desc">Public exports strictly enforce HIPAA Safe-Harbor age masking (<code>90+</code>), covariate redaction, and source-specific license boundaries. Code carries an MIT license; curated annotations carry CC BY 4.0.</p>
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="layer-box" style="margin-top:0;">
+        <h4>Release Governance &amp; Pre-Submission Verification Status</h4>
+        <div id="releaseCitationMeta">Loading release status...</div>
+        <p class="mono" style="margin-top:10px;">
+          <a class="btn small secondary" href="CITATION.cff" download>Download CITATION.cff</a>
+          <a class="btn small secondary" href="downloads/nddclindb_schema.json" download>Download JSON Schema</a>
+          <a class="btn small secondary" href="downloads/data_dictionary.tsv" download>Download Data Dictionary</a>
+        </p>
+      </div>
+      <div class="layer-box" style="margin-top:0;">
+        <h4>BibTeX Citation</h4>
+        <pre class="code-snip" id="bibtexPre">@misc{nddclindb_v2_2026,
+  title = {NDDClinDB: A Multi-Source Database for Clinical Governance, Donor Provenance, and Validation Benchmarking Across Major Neurodegenerative Diseases},
+  year = {2026},
+  version = {2.0.0},
+  license = {MIT / CC-BY-4.0}
+}</pre>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Artifact File</th><th>Size (MB)</th><th>SHA-256 Checksum</th><th>Action</th></tr></thead>
+      <tbody id="dlTbody"></tbody>
+    </table>
+    <p class="mono" style="margin-top:12px;">
+      <a href="downloads/SHA256SUMS_PUBLIC_SAFE.txt" download>Download SHA256SUMS_PUBLIC_SAFE.txt</a> &middot;
+      <a href="downloads/field_privacy_governance_matrix.tsv" download>Privacy Governance Matrix (.tsv)</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  NDDClinDB 2.0.0 &mdash; Pan-Neurodegenerative (AD, PD, ALS) Clinical Governance, Provenance &amp; Benchmark Resource | Privacy-Audited Public Release
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
