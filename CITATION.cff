@@ -1,15 +1,45 @@
 cff-version: 1.2.0
 message: "If you use NDDClinDB, please cite the unified FAIR database resource."
-title: "NDDClinDB: Pan-Neurodegenerative Clinical Governance, Donor Provenance, and Validation Benchmark Resource"
+type: software
+title: "NDDClinDB: a multi-source cohort database for clinical metadata governance, donor provenance, and data-leakage benchmarking across Alzheimer's disease, Parkinson's disease, and amyotrophic lateral sclerosis"
 version: "2.0.0"
 date-released: "2026-12-15"
-license: "MIT"
+license: MIT
+repository-code: "https://github.com/sandy9707/NDDClinDB"
+url: "https://sandy9707.github.io/NDDClinDB/"
+authors:
+  - family-names: Huang
+    given-names: Tai
+    email: sandy970701@gmail.com
+    orcid: "https://orcid.org/0009-0008-1559-3474"
+    affiliation: "School of Management, Shanxi Medical University, Taiyuan, China; Shanxi Key Laboratory of AI-Enhanced Clinical Decision Support, Shanxi Medical University, Taiyuan, China"
+  - family-names: Hou
+    given-names: Kai
+    email: 15536387374@163.com
+    affiliation: "School of Management, Shanxi Medical University, Taiyuan, China; Shanxi Key Laboratory of AI-Enhanced Clinical Decision Support, Shanxi Medical University, Taiyuan, China"
+  - family-names: Yang
+    given-names: Yijie
+    email: 2260460648@qq.com
+    affiliation: "School of Management, Shanxi Medical University, Taiyuan, China; Shanxi Key Laboratory of AI-Enhanced Clinical Decision Support, Shanxi Medical University, Taiyuan, China"
+  - family-names: Feng
+    given-names: Qing
+    email: anna160601@qq.com
+    affiliation: "School of Management, Shanxi Medical University, Taiyuan, China; Shanxi Key Laboratory of AI-Enhanced Clinical Decision Support, Shanxi Medical University, Taiyuan, China"
+  - family-names: Wang
+    given-names: Qi
+    email: dr_wangqi_2020@163.com
+    affiliation: "School of Management, Shanxi Medical University, Taiyuan, China; Shanxi Key Laboratory of AI-Enhanced Clinical Decision Support, Shanxi Medical University, Taiyuan, China"
+  - family-names: He
+    given-names: Peifeng
+    email: hepeifeng2006@126.com
+    affiliation: "School of Management, Shanxi Medical University, Taiyuan, China; Shanxi Key Laboratory of AI-Enhanced Clinical Decision Support, Shanxi Medical University, Taiyuan, China"
 keywords:
   - neurodegeneration
   - Alzheimer's disease
   - Parkinson's disease
   - amyotrophic lateral sclerosis
+  - clinical metadata governance
   - donor provenance
   - data leakage
   - FAIR data
-abstract: "Pan-neurodegenerative FAIR clinical-omics governance and leakage-auditing resource reconciling 935 human cohorts and 53866 eligible profiles across AD, PD, and ALS."
+abstract: "Pan-neurodegenerative FAIR clinical-omics governance and leakage-auditing resource reconciling 935 human cohorts, 53,866 eligible assays, and 43,184 within-study donor records across AD, PD, and ALS."

@@ -817,11 +817,11 @@
 
   function renderDownloads() {
     const meta = state.data.meta || {};
-    const bqc = state.data.overview_stats.blind_verification_status || {};
+    const cver = state.data.overview_stats.curation_verification_scope || {};
     document.getElementById("releaseCitationMeta").innerHTML =
       '<div class="mono"><strong>Version:</strong> ' + esc(meta.version) + ' (' + esc(meta.release_date) + ')</div>' +
       '<div class="mono" style="margin-top:4px"><strong>Licenses:</strong> Code ' + esc(meta.license_code) + ' | Curated Annotations ' + esc(meta.license_metadata) + '</div>' +
-      '<div class="mono" style="margin-top:4px"><strong>Two-Rater Verification Status:</strong> <span class="badge b-a2">' + esc(bqc.audit_status) + '</span> (' + fmtVal(bqc.filled_rater_a) + '/' + fmtVal(bqc.total_items) + ' rated prior to human sign-off)</div>';
+      '<div class="mono" style="margin-top:4px"><strong>Curation Verification:</strong> <span class="badge b-a2">' + esc(cver.mode || "Deterministic + Single-Curator A1") + '</span> (' + esc(cver.note || "Cross-source metadata/citation consistency checked; formal multi-rater reliability audit deferred to future releases") + ')</div>';
 
     document.getElementById("dlTbody").innerHTML = state.data.downloads.map((d) =>
       '<tr><td class="mono"><strong>' + esc(d.file) + '</strong></td><td class="mono">' + Number(d.size_mb).toFixed(2) + '</td><td class="mono" style="font-size:11px;word-break:break-all">' + esc(d.sha256) + '</td><td><a class="btn small secondary" href="downloads/' + esc(d.file) + '" download>Download</a></td></tr>'
